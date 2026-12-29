@@ -1,29 +1,24 @@
-# Eco do Silêncio
+# Eco do Silêncio — APK Android
 
-**Jogo single-player browser** — 50 anos antes do Apocalipse.
+**Jogo single-player** — 50 anos antes do Apocalipse (O Silêncio Solar).
 
-## A História
+Não é zumbi. O fim vem de um pulso solar que apaga toda a eletrônica da Terra.
 
-Em 2026, um ciclo solar anômalo é detectado. Cientistas (e você) calculam que em **50 anos** o Sol emitirá o **Silêncio**: um pulso eletromagnético de escala planetária que apagará permanentemente toda a eletrônica da Terra.
+## Como baixar o APK
 
-Ninguém acredita. Você é um preparador solitário.
+1. Vá em **Actions** → workflow **Build APK**
+2. Clique no último run com sucesso (verde)
+3. Em **Artifacts** baixe `eco-do-silencio-apk`
+4. Extraia o `.apk` e instale no celular (ative "Fontes desconhecidas")
 
-## Como Jogar
+Ou aguarde o próximo build — o Actions gera o APK automaticamente a cada push.
 
-1. Abra o [jogo online](https://masterotaku487-arch.github.io/eco-do-silencio/) (após o deploy do Actions).
-2. Gerencie **Recursos**, **Conhecimento**, **Abrigo** e **Sanidade**.
-3. Faça escolhas a cada ano. Eventos especiais acontecem em momentos chave.
-4. Sobreviva até 2076 e veja seu destino.
+## O jogo
+
+Você é um preparador solitário em 2026. Em 50 anos o Sol emitirá o **Silêncio**. Gerencie Recursos, Conhecimento, Abrigo e Sanidade até 2076.
 
 ## Tecnologias
 
-- HTML / CSS / JavaScript puro (sem frameworks)
-- Deploy automático via **GitHub Actions** → GitHub Pages
-
-## Apocalipse (não é zumbi!)
-
-O fim não vem de mortos-vivos. Vem do **Silêncio Solar** — o colapso total da tecnologia moderna. Sem comunicação, sem bancos, sem redes, sem GPS, sem energia em massa. A civilização reinicia no escuro.
-
----
-
-Feito com ❤️ usando GitHub Actions + Grok
+- Android nativo (Kotlin) + WebView
+- Jogo em HTML/JS/CSS (roda offline)
+- GitHub Actions → gera APK debug automaticamente
