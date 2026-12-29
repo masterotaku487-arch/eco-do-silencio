@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco do Silêncio — 50 Anos Antes do Fim</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap');
+    :root {
+      --bg: #0a0a0f;
+      --panel: #12121a;
+      --accent: #7b2cbf;
+      --accent2: #00d4aa;
+      --text: #e0e0e8;
+      --muted: #8888a0;
+      --danger: #ff4d6d;
+      --warn: #ffd166;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Share Tech Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-image: radial-gradient(ellipse at top, #1a0a2e 0%, #0a0a0f 70%);
+    }
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      color: var(--accent2);
+      text-shadow: 0 0 20px rgba(0,212,170,0.4);
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+    }
+    #game {
+      max-width: 720px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid #2a2a3a;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 0 40px rgba(123,44,191,0.15);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+    }
+    .stat {
+      background: #1a1a28;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+    .stat span { color: var(--accent2); font-weight: bold; }
+    #story {
+      line-height: 1.7;
+      margin-bottom: 24px;
+      min-height: 140px;
+      white-space: pre-wrap;
+    }
+    #choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button.choice {
+      background: #1e1e2e;
+      border: 1px solid #3a3a4a;
+      color: var(--text);
+      padding: 14px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    button.choice:hover {
+      background: #2a2a3e;
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+    button.choice:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+    #log {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-height: 120px;
+      overflow-y: auto;
+      border-top: 1px solid #2a2a3a;
+      padding-top: 12px;
+    }
+    .year-bar {
+      height: 6px;
+      background: #1a1a28;
+      border-radius: 3px;
+      margin: 16px 0;
+      overflow: hidden;
+    }
+    .year-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      transition: width 0.6s ease;
+    }
+    .ending {
+      text-align: center;
+      padding: 30px 10px;
+    }
+    .ending h2 { color: var(--accent2); margin-bottom: 12px; }
+    .hidden { display: none; }
+    #start-screen {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    #start-screen p { margin: 16px 0; color: var(--muted); line-height: 1.6; }
+    .btn-start {
+      background: linear-gradient(135deg, var(--accent), #5a1a9a);
+      border: none;
+      color: white;
+      padding: 14px 36px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+      margin-top: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-start:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(123,44,191,0.5);
+    }
+  </style>
+</head>
+<body>
+  <h1>ECO DO SILÊNCIO</h1>
+  <div class="subtitle">50 Anos Antes do Fim · Single Player</div>
+
+  <div id="game">
+    <div id="start-screen">
+      <p>Ano 2026. Cientistas detectam um ciclo solar anômalo.<br>
+      Em 50 anos, o Sol emitirá o <strong style="color:var(--accent2)">Silêncio</strong> —
+      um pulso que apagará permanentemente toda a eletrônica da Terra.</p>
+      <p>Você é um preparador solitário. Ninguém acredita. O tempo está contando.</p>
+      <button class="btn-start" onclick="startGame()">COMEÇAR A PREPARAÇÃO</button>
+    </div>
+
+    <div id="play-screen" class="hidden">
+      <div class="stats">
+        <div class="stat">Ano: <span id="year">2026</span></div>
+        <div class="stat">Anos restantes: <span id="remaining">50</span></div>
+        <div class="stat">Recursos: <span id="resources">10</span></div>
+        <div class="stat">Conhecimento: <span id="knowledge">0</span></div>
+        <div class="stat">Abrigo: <span id="shelter">0</span></div>
+        <div class="stat">Sanidade: <span id="sanity">100</span></div>
+      </div>
+      <div class="year-bar"><div class="year-fill" id="year-fill" style="width:0%"></div></div>
+      <div id="story"></div>
+      <div id="choices"></div>
+      <div id="log"></div>
+    </div>
+
+    <div id="end-screen" class="hidden ending"></div>
+  </div>
+
+  <script>
+    const state = {
+      year: 2026,
+      remaining: 50,
+      resources: 10,
+      knowledge: 0,
+      shelter: 0,
+      sanity: 100,
+      inventory: [],
+      eventsDone: new Set(),
+      log: []
+    };
+
+    const stories = {
+      start: "Você fecha a porta do pequeno apartamento. No computador, os dados do ciclo solar continuam a piscar em vermelho. Ninguém nos fóruns leva a sério. Você sabe que tem 50 anos. Cada escolha importa.",
+      
+      // Eventos por faixa de anos
+    };
+
+    function addLog(msg) {
+      state.log.unshift(`[${state.year}] ${msg}`);
+      if (state.log.length > 8) state.log.pop();
+      document.getElementById('log').innerHTML = state.log.map(l => `<div>${l}</div>`).join('');
+    }
+
+    function updateUI() {
+      document.getElementById('year').textContent = state.year;
+      document.getElementById('remaining').textContent = state.remaining;
+      document.getElementById('resources').textContent = state.resources;
+      document.getElementById('knowledge').textContent = state.knowledge;
+      document.getElementById('shelter').textContent = state.shelter;
+      document.getElementById('sanity').textContent = state.sanity;
+      const pct = ((50 - state.remaining) / 50) * 100;
+      document.getElementById('year-fill').style.width = pct + '%';
+    }
+
+    function advanceYears(n = 1) {
+      state.year += n;
+      state.remaining -= n;
+      state.sanity = Math.max(0, state.sanity - Math.floor(Math.random() * 3));
+      if (state.remaining <= 0) {
+        endGame();
+        return false;
+      }
+      return true;
+    }
+
+    function showStory(text, choices) {
+      document.getElementById('story').textContent = text;
+      const container = document.getElementById('choices');
+      container.innerHTML = '';
+      choices.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'choice';
+        btn.textContent = c.label;
+        btn.disabled = c.disabled || false;
+        btn.onclick = () => c.action();
+        container.appendChild(btn);
+      });
+      updateUI();
+    }
+
+    function startGame() {
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('play-screen').classList.remove('hidden');
+      addLog('Preparação iniciada.');
+      nextTurn();
+    }
+
+    function nextTurn() {
+      if (state.remaining <= 0) { endGame(); return; }
+
+      // Eventos especiais
+      if (state.remaining === 40 && !state.eventsDone.has('first-fail')) {
+        state.eventsDone.add('first-fail');
+        showStory(
+          "Ano " + state.year + ". Pela primeira vez, uma falha em massa de satélites GPS ocorre por 11 minutos. A mídia chama de 'glitch solar'. Você sente o frio na espinha.",
+          [
+            { label: "Documentar e compartilhar dados (Conhecimento +3, Sanidade -5)", action: () => { state.knowledge += 3; state.sanity -= 5; advanceYears(2); addLog('Dados documentados. Poucos acreditaram.'); nextTurn(); } },
+            { label: "Ignorar e focar em estoques (Recursos +4)", action: () => { state.resources += 4; advanceYears(2); addLog('Estoques reforçados.'); nextTurn(); } },
+            { label: "Procurar outros preparadores (Sanidade +10, Recursos -2)", action: () => { state.sanity += 10; state.resources = Math.max(0, state.resources-2); advanceYears(2); addLog('Encontrou um pequeno grupo cético.'); nextTurn(); } }
+          ]
+        );
+        return;
+      }
+
+      if (state.remaining === 25 && !state.eventsDone.has('mid')) {
+        state.eventsDone.add('mid');
+        showStory(
+          "Metade do caminho. A aurora agora aparece mesmo em latitudes baixas. Plantas começam a crescer em padrões estranhos. O governo cria um 'comitê de estudo solar' — mas é só marketing.",
+          [
+            { label: "Investir em Faraday cage e bunker (Abrigo +8, Recursos -6)", action: () => { if(state.resources>=6){state.shelter+=8;state.resources-=6;addLog('Bunker básico construído.');}else{addLog('Recursos insuficientes.');} advanceYears(3); nextTurn(); } },
+            { label: "Aprofundar pesquisas sobre o Silêncio (Conhecimento +6, Sanidade -8)", action: () => { state.knowledge += 6; state.sanity -= 8; advanceYears(3); addLog('Descobertas preocupantes...'); nextTurn(); } },
+            { label: "Viver o presente e economizar (Recursos +5, Sanidade +5)", action: () => { state.resources += 5; state.sanity += 5; advanceYears(3); addLog('Momento de respiro.'); nextTurn(); } }
+          ]
+        );
+        return;
+      }
+
+      if (state.remaining === 10 && !state.eventsDone.has('late')) {
+        state.eventsDone.add('late');
+        showStory(
+          "10 anos restantes. As falhas eletrônicas são semanais. Bancos falham, redes caem. A sociedade ainda nega o óbvio. Você está quase sozinho nesta verdade.",
+          [
+            { label: "Finalizar o abrigo definitivo (Abrigo +12, Recursos -8)", action: () => { if(state.resources>=8){state.shelter+=12;state.resources-=8;} advanceYears(2); addLog('Abrigo reforçado ao máximo.'); nextTurn(); } },
+            { label: "Tentar alertar autoridades com dados finais (Conhecimento +4, Sanidade -15)", action: () => { state.knowledge += 4; state.sanity -= 15; advanceYears(2); addLog('Você foi ridicularizado publicamente.'); nextTurn(); } },
+            { label: "Aceitar o destino e preparar a mente (Sanidade +20, Conhecimento +2)", action: () => { state.sanity += 20; state.knowledge += 2; advanceYears(2); addLog('Paz interior encontrada.'); nextTurn(); } }
+          ]
+        );
+        return;
+      }
+
+      // Turno normal
+      const options = [
+        {
+          label: "Trabalhar e juntar recursos (+3 a +6 Recursos)",
+          action: () => {
+            const gain = 3 + Math.floor(Math.random()*4);
+            state.resources += gain;
+            addLog(`Trabalhou duro. +${gain} recursos.`);
+            if (advanceYears(1)) nextTurn();
+          }
+        },
+        {
+          label: "Estudar o fenômeno solar (+2 a +5 Conhecimento)",
+          action: () => {
+            const gain = 2 + Math.floor(Math.random()*4);
+            state.knowledge += gain;
+            state.sanity -= 2;
+            addLog(`Horas de estudo. +${gain} conhecimento.`);
+            if (advanceYears(1)) nextTurn();
+          }
+        },
+        {
+          label: "Construir / melhorar abrigo (+2 a +4 Abrigo, custa 3 Recursos)",
+          action: () => {
+            if (state.resources >= 3) {
+              state.resources -= 3;
+              const gain = 2 + Math.floor(Math.random()*3);
+              state.shelter += gain;
+              addLog(`Melhorias no abrigo. +${gain} abrigo.`);
+            } else {
+              addLog('Recursos insuficientes para construir.');
+            }
+            if (advanceYears(1)) nextTurn();
+          }
+        },
+        {
+          label: "Descansar e cuidar da mente (+8 a +15 Sanidade)",
+          action: () => {
+            const gain = 8 + Math.floor(Math.random()*8);
+            state.sanity = Math.min(100, state.sanity + gain);
+            addLog(`Descanso necessário. +${gain} sanidade.`);
+            if (advanceYears(1)) nextTurn();
+          }
+        }
+      ];
+
+      // Chance de evento aleatório
+      if (Math.random() < 0.25) {
+        const events = [
+          { t: "Uma tempestade solar menor causa apagão local por 2 dias. Você perde alguns alimentos perecíveis.", effect: () => { state.resources = Math.max(0, state.resources - 2); state.sanity -= 3; } },
+          { t: "Você encontra um artigo científico antigo que confirma suas teorias.", effect: () => { state.knowledge += 3; state.sanity += 5; } },
+          { t: "Um vizinho ridiculariza suas preparações. Isolamento aumenta.", effect: () => { state.sanity -= 7; } },
+          { t: "Você consegue um lote de baterias e cabos blindados por um bom preço.", effect: () => { state.resources += 4; state.shelter += 1; } }
+        ];
+        const ev = events[Math.floor(Math.random()*events.length)];
+        showStory(ev.t + "\n\nO que você faz a seguir?", options.map(o => ({
+          label: o.label,
+          action: () => { ev.effect(); o.action(); }
+        })));
+      } else {
+        showStory(
+          `Ano ${state.year}. Restam ${state.remaining} anos até o Silêncio. O céu às vezes brilha em tons que não deveriam existir. Você continua.`,
+          options
+        );
+      }
+    }
+
+    function endGame() {
+      document.getElementById('play-screen').classList.add('hidden');
+      const end = document.getElementById('end-screen');
+      end.classList.remove('hidden');
+
+      let score = state.shelter * 3 + state.knowledge * 2 + state.resources + Math.floor(state.sanity / 2);
+      let title, desc;
+
+      if (state.shelter >= 20 && state.knowledge >= 25 && state.sanity >= 40) {
+        title = "SOBREVIVENTE ILUMINADO";
+        desc = "Você construiu um abrigo Faraday completo, compreendeu o fenômeno e manteve a sanidade. Quando o Silêncio chegou, você estava pronto. A humanidade ainda tem uma chance graças a você.";
+      } else if (state.shelter >= 15) {
+        title = "PREPARADOR SOLITÁRIO";
+        desc = "Seu abrigo o protegeu do colapso eletrônico. Você sobreviveu fisicamente, mas o mundo lá fora é outro. Agora começa a verdadeira luta.";
+      } else if (state.knowledge >= 30) {
+        title = "PROFETA ESQUECIDO";
+        desc = "Você sabia de tudo. Documentou tudo. Mas sem abrigo suficiente, o Silêncio te pegou despreparado. Seu conhecimento sobrevive em anotações... se alguém as encontrar.";
+      } else if (state.sanity < 20) {
+        title = "QUEBRADO PELO TEMPO";
+        desc = "A espera foi longa demais. Quando o Silêncio chegou, você já não estava mais inteiro. O apocalipse começou dentro da sua mente anos antes.";
+      } else {
+        title = "MAIS UM ENTRE MILHÕES";
+        desc = "Você tentou. Alguns preparativos, algum conhecimento. Não foi suficiente. O Silêncio chegou e o mundo virou cinza eletrônico. Boa sorte no novo mundo.";
+      }
+
+      end.innerHTML = `
+        <h2>${title}</h2>
+        <p style="margin:16px 0;line-height:1.6">${desc}</p>
+        <p style="color:var(--muted)">Pontuação final: <strong style="color:var(--accent2)">${score}</strong></p>
+        <p style="margin-top:12px;font-size:0.9rem">Abrigo: ${state.shelter} · Conhecimento: ${state.knowledge} · Recursos: ${state.resources} · Sanidade: ${state.sanity}</p>
+        <button class="btn-start" style="margin-top:24px" onclick="location.reload()">JOGAR NOVAMENTE</button>
+      `;
+    }
+  </script>
+</body>
+</html>
